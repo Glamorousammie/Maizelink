@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f5a3b">
+    <title>MaizeLink</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/">MaizeLink</a>
+      <nav aria-label="Primary navigation">
+        <a href="#/browse">Browse</a>
+        <a href="#/create">Post material</a>
+        <button id="accountButton" class="text-button" type="button">Account</button>
+      </nav>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="accountDialog">
+      <form id="accountForm" method="dialog">
+        <h2>Your profile</h2>
+        <label>
+          Display name
+          <input id="profileName" name="name" required maxlength="60" placeholder="How others should know you">
+        </label>
+        <label>
+          Contact method
+          <select id="contactMethod" name="contactMethod">
+            <option value="phone">Phone</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="sms">SMS</option>
+          </select>
+        </label>
+        <label>
+          Contact details
+          <input id="contactValue" name="contactValue" required placeholder="+234 ...">
+        </label>
+        <p class="notice">Only the contact method you choose is shown after a buyer selects “Reveal contact”.</p>
+        <div class="actions">
+          <button class="secondary" value="cancel" type="button" id="closeAccount">Cancel</button>
+          <button class="primary" value="save" type="submit">Save profile</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

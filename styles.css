@@ -1,0 +1,181 @@
+:root {
+  color-scheme: light;
+  --green: #1f5a3b;
+  --green-dark: #163e29;
+  --lime: #e9f2d4;
+  --cream: #f7f5ed;
+  --ink: #17231b;
+  --muted: #667168;
+  --border: #d8ded8;
+  --danger: #9b2c2c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  padding: 12px max(16px, calc((100% - 1040px) / 2));
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar nav { display: flex; align-items: center; gap: 12px; }
+.topbar a, .topbar button { color: var(--green-dark); font-weight: 700; text-decoration: none; }
+
+main {
+  width: min(1040px, calc(100% - 32px));
+  min-height: calc(100vh - 64px);
+  margin: 0 auto;
+  padding: 32px 0 64px;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(32px, 7vw, 56px); line-height: 1.02; }
+h2 { font-size: 28px; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  gap: 32px;
+  align-items: center;
+  min-height: 420px;
+}
+
+.hero-card, .card, dialog {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(31, 90, 59, .07);
+}
+
+.hero-card { padding: 24px; }
+.card { padding: 20px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.primary, .secondary, .text-button, .danger-button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 800;
+  text-decoration: none;
+}
+.primary { background: var(--green); color: #fff; }
+.secondary { background: var(--lime); color: var(--green-dark); }
+.text-button { background: transparent; }
+.danger-button { background: #fff1f1; color: var(--danger); }
+.primary:hover { background: var(--green-dark); }
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.listing-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+}
+.listing-card .meta { color: var(--muted); }
+.listing-card .spacer { flex: 1; }
+.status {
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: var(--lime);
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+label { display: grid; gap: 7px; font-weight: 700; }
+input, select, textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #bdc7be;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+textarea { min-height: 100px; resize: vertical; }
+
+.notice {
+  border-left: 4px solid #ccad38;
+  padding: 12px;
+  background: #fffbea;
+  color: #5c4c16;
+}
+.muted { color: var(--muted); }
+.empty {
+  grid-column: 1 / -1;
+  padding: 32px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: .2s;
+}
+.toast.visible { opacity: 1; transform: translateY(0); }
+dialog { width: min(520px, calc(100% - 32px)); padding: 24px; }
+dialog::backdrop { background: rgba(23, 35, 27, .55); }
+
+@media (max-width: 760px) {
+  .topbar { align-items: flex-start; }
+  .topbar nav { gap: 4px; }
+  .topbar nav a { font-size: 14px; }
+  main { width: min(100% - 24px, 1040px); padding-top: 20px; }
+  .hero, .listing-grid, .form-grid { grid-template-columns: 1fr; }
+  .filters { grid-template-columns: 1fr; }
+  .hero { min-height: auto; }
+  h1 { font-size: 38px; }
+}
