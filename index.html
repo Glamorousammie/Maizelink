@@ -9,22 +9,43 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#app">Skip to main content</a>
     <header class="topbar">
       <a class="brand" href="#/">MaizeLink</a>
       <nav aria-label="Primary navigation">
         <a href="#/browse">Browse</a>
         <a href="#/create">Post material</a>
+        <a href="#/dashboard">Dashboard</a>
+        <a href="#/moderation">Moderation</a>
         <button id="accountButton" class="text-button" type="button">Account</button>
       </nav>
     </header>
 
     <main id="app" tabindex="-1"></main>
+    <div id="offlineBanner" class="offline-banner" role="status">You are offline. Saved app pages remain available; reconnect to use listings and your account.</div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+    <dialog id="authDialog">
+      <form id="authForm">
+        <h2>Sign in to MaizeLink</h2>
+        <p>We’ll email you a secure sign-in link. No password is needed.</p>
+        <label>
+          Email address
+          <input id="authEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+        </label>
+        <p id="authMessage" class="muted" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <button class="secondary" id="closeAuth" type="button">Cancel</button>
+          <button class="primary" type="submit">Send sign-in link</button>
+        </div>
+      </form>
+    </dialog>
+
     <dialog id="accountDialog">
-      <form id="accountForm" method="dialog">
+      <form id="accountForm">
         <h2>Your profile</h2>
+        <p id="accountEmail" class="muted"></p>
         <label>
           Display name
           <input id="profileName" name="name" required maxlength="60" placeholder="How others should know you">
@@ -39,16 +60,53 @@
         </label>
         <label>
           Contact details
-          <input id="contactValue" name="contactValue" required placeholder="+234 ...">
+          <input id="contactValue" name="contactValue" required maxlength="120" placeholder="+234 ...">
         </label>
-        <p class="notice">Only the contact method you choose is shown after a buyer selects “Reveal contact”.</p>
+        <p class="notice">Your contact details stay private unless a signed-in buyer chooses “Reveal contact”.</p>
         <div class="actions">
-          <button class="secondary" value="cancel" type="button" id="closeAccount">Cancel</button>
-          <button class="primary" value="save" type="submit">Save profile</button>
+          <button class="secondary" id="closeAccount" type="button">Cancel</button>
+          <button class="danger-button" id="deleteAccount" type="button">Delete account</button>
+          <button class="secondary" id="signOutButton" type="button">Sign out</button>
+          <button class="primary" type="submit">Save profile</button>
         </div>
       </form>
     </dialog>
 
-    <script src="app.js"></script>
+    <dialog id="reportDialog">
+      <form id="reportForm">
+        <h2>Report listing or profile</h2>
+        <p class="muted">Reporting does not automatically remove content.</p>
+        <label>
+          Reported item
+          <select id="reportType" name="type" required>
+            <option value="listing">Listing</option>
+            <option value="profile">Profile</option>
+          </select>
+        </label>
+        <label>
+          Reason
+          <select id="reportReason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="Misleading or fraudulent">Misleading or fraudulent</option>
+            <option value="Unsafe or prohibited item">Unsafe or prohibited item</option>
+            <option value="Privacy concern">Privacy concern</option>
+            <option value="Spam">Spam</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>
+          Details
+          <textarea id="reportDetails" name="details" maxlength="300" placeholder="Do not include payment or private account information"></textarea>
+        </label>
+        <input id="reportTargetId" name="targetId" type="hidden">
+        <div class="actions">
+          <button class="secondary" id="closeReport" type="button">Cancel</button>
+          <button class="primary" type="submit">Submit report</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+    <script defer src="app.js"></script>
   </body>
 </html>
